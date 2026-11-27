@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TACTI · Ahmed Farag</title>
+  <meta name="description" content="TACTI, a wearable glove that automatically records chess moves for players who can't use their dominant hand. Runner-up, Ian & Shirley Rowe Innovation & Community Impact Award.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="../index.html">Ahmed Farag</a>
+      <div class="links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <button id="theme" aria-label="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <div class="eyebrow">Engineering Design · Praxis II · Winter 2025</div>
+      <h1>TACTI</h1>
+      <p class="lead">
+        A Touch-Augmented Chess Recording Interface: a wearable glove that records every chess move automatically,
+        so players who can't use their dominant hand can compete in tournaments again.
+      </p>
+      <div class="facts">
+        <span class="badge">Ian &amp; Shirley Rowe Award · Runner-Up</span>
+        <span>Team of 4</span>
+        <span>Flex PCB · IMU · Capacitive touch</span>
+        <span>FIDE compliant</span>
+        <span>Role: Developer</span>
+      </div>
+    </header>
+
+    <figure>
+      <img src="tacti/hero.jpg" alt="Render of the TACTI glove: a wrist capsule with the main PCB and a flexible PCB running along the index finger" width="1600" height="900">
+      <figcaption>TACTI: the wrist capsule holds the main board and battery, and a flex PCB runs along the index finger.</figcaption>
+    </figure>
+
+    <section class="prose">
+      <h2>The problem</h2>
+      <p>
+        Under FIDE rules, every tournament player has to write down each move they make. For members of the
+        Annex Chess Club whose dominant hand is injured or disabled, that's a serious problem: notating with the
+        other hand is slow and error-prone, which puts them at a real disadvantage on the clock, or keeps them
+        from competing at all.
+      </p>
+      <p>
+        Our goal was to give these players a level playing field: a way to record moves accurately and quickly,
+        without their dominant hand and without breaking any tournament rules.
+      </p>
+
+      <div class="req">
+        <div><b>0 hands</b><span>No use of the dominant hand, ever</span></div>
+        <div><b>&lt; 3 s</b><span>To record a move, as fast as or faster than pen and paper</span></div>
+        <div><b>8+ hrs</b><span>Of operation, covering a 6-hour tournament day with margin for delays</span></div>
+      </div>
+      <p>
+        Beyond those three, the design had to stay under 40&nbsp;dB, give no access to chess aids, produce
+        notation for every special move (castling, en passant, promotion), let the tournament organizer export the
+        full move list, support undo, and be set up by any volunteer without special tools.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>Exploring the design space</h2>
+      <p>
+        We diverged widely before converging, using classical brainstorming, biomimicry, morph charts and
+        random-word prompts. One teammate's sewing background turned the word <em>"chiffon"</em> into a
+        fabric sensing-array idea. Concepts we developed included:
+      </p>
+      <div class="ideas">
+        <span>Button keypad</span><span>Remote control</span><span>Finger trinket</span>
+        <span>Phone voice recorder</span><span>Phone trigger recorder</span><span>Hall-effect sensing board</span>
+        <span>Reed-switch sensing board</span><span>Sticker sensing array</span><span>Polymer pincushion</span>
+        <span>Computer vision</span><span>EEG headset</span><span>Ultrasound triangulation</span>
+        <span class="chosen">Wearable glove → TACTI</span>
+      </div>
+      <figure>
+        <img src="tacti/process.jpg" alt="Diagram showing branches of divergence and convergence in the design process" width="1600" height="900" class="light" loading="lazy">
+        <figcaption>Branches of divergence and convergence throughout our design process.</figcaption>
+      </figure>
+
+      <h3>Why a wearable?</h3>
+      <p>Existing move recorders fall into three categories, and each one conflicted with our stakeholders' needs:</p>
+      <ul class="points">
+        <li><b>Sensing-array boards</b> need special, non-FIDE-approved boards and permission to use them in competition, and they're usually limited to chess.</li>
+        <li><b>Computer vision</b> is sensitive to lighting, piece shapes and hands, needs long calibration, and is too expensive for a small club. Video backups also run to terabytes.</li>
+        <li><b>Phone apps</b> are restricted in the playing area under FIDE regulations, add cognitive load to every move, and create a barrier for players less comfortable with technology.</li>
+      </ul>
+      <p>
+        A glove sidesteps all three. Players move pieces exactly the way they normally would, and TACTI does the
+        recording.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Calibrate.</b> The player touches two corners of the board, which defines the "playing-board plane" in a few seconds, with no cameras or special board.</li>
+        <li><b>Sense the grab.</b> A capacitive touch sensor on the flex PCB detects when the index finger and thumb pick up a piece, and when they release it.</li>
+        <li><b>Track the finger.</b> A gyroscope, accelerometer and magnetometer on the finger track its position through inertial navigation between pickup and release.</li>
+        <li><b>Convert to notation.</b> Algorithmic rules map the start and end squares to algebraic notation (e.g. <code>e2e4</code>), with wrist controls for castling, en passant and promotion.</li>
+        <li><b>Keep a backup.</b> Raw inertial data is logged as text files, just kilobytes per game, so any disputed move can be checked.</li>
+      </ol>
+      <figure>
+        <img src="tacti/calibration.jpg" alt="Sequence of renders showing the glove calibrating on two board corners and then tracking a move" width="1542" height="993" loading="lazy">
+        <figcaption>Calibration on two corners, then tracking a pickup and placement across the board.</figcaption>
+      </figure>
+
+      <h3>Hardware</h3>
+      <p>
+        The electronics are split in two. A <b>wrist capsule</b> holds the microcontroller, the battery that
+        delivers the 8-hour runtime, and the controls (calibration, special moves, match and file management).
+        A <b>flexible PCB</b> runs along the index finger, carrying the motion sensors and the capacitive touch
+        pad and connecting back to the wrist through a removable connector.
+      </p>
+      <div class="pair">
+        <figure><img src="tacti/wrist-pcb.jpg" alt="Render of the wrist main board with control buttons" width="669" height="519" loading="lazy"><figcaption>Wrist main board with controls.</figcaption></figure>
+        <figure><img src="tacti/flex-pcb.jpg" alt="Render of the flex PCB with two sensor chips and a spiral capacitive touch pad" width="640" height="506" loading="lazy"><figcaption>Finger flex PCB: motion sensors and touch pad.</figcaption></figure>
+      </div>
+      <figure>
+        <img src="tacti/schematic.png" alt="Circuit schematic of the main board and flex board" width="1600" height="1132" class="light" loading="lazy">
+        <figcaption>Full schematic of the main board and the flex board.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose">
+      <h2>Validation</h2>
+      <p>
+        We couldn't reach the Annex Chess Club directly, so we worked with players at the Hart House Chess Club
+        instead, through site visits in March 2025 and validation testing in April. Their feedback reshaped our
+        requirements around both stakeholder values and FIDE rules. At the showcase we tested TACTI against the two
+        strongest alternatives from our exploration:
+      </p>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th>Requirement</th><th class="us">TACTI</th><th>Sensing board</th><th>Phone app</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Time to record a move</td><td class="us">Automatic</td><td>Automatic</td><td>3.44 s <span class="no">✗</span></td></tr>
+            <tr><td>Noise</td><td class="us">Silent</td><td>Silent</td><td>Up to 70 dB (voice) <span class="no">✗</span></td></tr>
+            <tr><td>Special moves in FIDE notation</td><td class="us"><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Undo</td><td class="us"><span class="yes">✓</span></td><td><span class="no">✗</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Battery life (8 hr target)</td><td class="us">9 hrs <span class="yes">✓</span></td><td>7 hrs <span class="no">✗</span></td><td>11 hrs</td></tr>
+            <tr><td>No dominant hand needed</td><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:16px">
+        The phone app's 3.44&nbsp;s is the average of 60 timed trials across four testers, which fails the 3-second
+        requirement. TACTI was the only option that met every requirement.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>Outcome &amp; next steps</h2>
+      <div class="callout">
+        <b>Runner-up, Ian &amp; Shirley Rowe Innovation &amp; Community Impact Award.</b> The award recognizes
+        first-year design work with real community impact.
+      </div>
+      <h3>What we'd do next</h3>
+      <ul class="points">
+        <li><b>Test beyond students.</b> Hart House players are mostly students, so the design still needs validation with older and younger players.</li>
+        <li><b>Longer battery trials</b> to pin down how long the glove runs reliably across a full tournament day.</li>
+        <li><b>Faster communication</b> between TACTI and the receiver, to cut the time before a move appears.</li>
+        <li><b>New users:</b> the same approach could help players with conditions such as Parkinson's, or track moves in other board games and power real-time training feedback.</li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>Team</h2>
+      <figure>
+        <img src="tacti/team.jpg" alt="The four members of Team 9 in front of the TACTI poster at the Praxis II showcase, with a laptop demo on the table" width="1600" height="1200" loading="lazy">
+        <figcaption>Team 9 presenting TACTI at the Praxis II showcase, April 2025.</figcaption>
+      </figure>
+      <p class="team">
+        Built by Team 9: Ahmed Farag, Ayan Ali, Robyn van Heerden and Jasmine Wegewitz, for ESC102 Praxis II
+        in the University of Toronto's Engineering Science program.
+      </p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="yr"></span> Ahmed Farag · <a href="../index.html">Home</a></div></footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    try { const saved = localStorage.getItem("theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+    document.getElementById("theme").addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

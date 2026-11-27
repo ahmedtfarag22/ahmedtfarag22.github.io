@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automated Sports Referee · Ahmed Farag</title>
+  <meta name="description" content="Deep learning models that watch a soccer challenge and decide foul or no foul, trained on SoccerNet-MVFoul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="../index.html">Ahmed Farag</a>
+      <div class="links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <button id="theme" aria-label="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <div class="eyebrow">APS360 · Applied Deep Learning · Winter 2026</div>
+      <h1>Automated Sports Referee</h1>
+      <p class="lead">
+        Deep learning models that watch a soccer challenge and decide whether it was a foul. A hard problem,
+        because real fouls vastly outnumber clean tackles, and a model can look accurate while learning almost nothing.
+      </p>
+      <div class="facts">
+        <span>PyTorch</span><span>ResNet-18</span><span>LSTM</span><span>OpenCV</span><span>SoccerNet-MVFoul</span><span>Role: Developer</span>
+      </div>
+      <div class="cta"><a class="btn" href="https://github.com/ahmedtfarag22/automated-sports-referee" target="_blank" rel="noopener">View code on GitHub</a></div>
+    </header>
+
+    <section class="prose">
+      <h2>The problem</h2>
+      <p>
+        Refereeing calls decide matches, and even with VAR they're contested every weekend. I framed foul detection
+        as binary video classification: given a short clip of a challenge from a professional match, output
+        <b>Foul</b> or <b>No Foul</b>.
+      </p>
+      <p>
+        The data comes from <b>SoccerNet-MVFoul</b>, a research benchmark of fouls from top-flight broadcasts, each
+        captured from multiple camera angles. Clips labelled "Between" (ambiguous even to the annotators) were left out
+        so the model learns from clear-cut decisions.
+      </p>
+      <div class="req">
+        <div><b>6,411</b><span>Training clips from 2,916 incidents</span></div>
+        <div><b>89%</b><span>Of training clips are fouls, the core challenge</span></div>
+        <div><b>671</b><span>Held-out test clips</span></div>
+      </div>
+      <p style="font-size:14px;color:var(--faint)">SoccerNet footage is licensed for research use only, so no frames are shown on this page.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Approach</h2>
+      <p>
+        Every clip is reduced to 16 frames sampled evenly across its duration and normalized with ImageNet
+        statistics. From there I built models in increasing order of temporal reasoning:
+      </p>
+      <ol class="steps">
+        <li><b>Baseline: single-frame ResNet-18.</b> An ImageNet-pretrained ResNet-18 sees only the centre frame. It sets a lower bound for how much of a foul call is purely spatial, like body position at the moment of contact.</li>
+        <li><b>Main model, "Stripes": ResNet-18 + LSTM.</b> ResNet-18 turns each of the 16 frames into a 512-dimensional embedding, and a 2-layer LSTM reads the sequence. A foul isn't a pose, it's a <em>motion</em>: a tackle can start clean and end reckless, which no single frame can show.</li>
+        <li><b>Next: 3D ResNet (R3D-18).</b> Pretrained on Kinetics-400, its 3D convolutions model space and time jointly, capturing contact, leg speed and direction changes that per-frame features miss.</li>
+      </ol>
+      <h3>Handling the imbalance</h3>
+      <p>
+        With nearly nine fouls for every clean challenge, a model can score well just by always saying "foul". So I
+        used <b>class-weighted cross-entropy</b> (each no-foul example counts about 8× more than a foul), and selected
+        and early-stopped models on <b>macro-F1</b> instead of accuracy, which weighs both classes equally.
+        Training used Adam (lr 1e-4, batch 8) with checkpointing on the best validation score.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>Results</h2>
+      <p>
+        The fully trained baseline reached <b>84.5% test accuracy</b>, with a precision of 0.93 and recall of 0.90 on
+        fouls. The confusion matrix tells the real story, though:
+      </p>
+      <div class="pair">
+        <figure><img src="fouls/confusion.png" alt="Confusion matrix: of 50 no-foul clips, 6 predicted correctly; of 621 foul clips, 561 predicted correctly" width="930" height="780" loading="lazy"><figcaption>Baseline on the test set: strong on fouls, but only 6 of 50 clean challenges recognized.</figcaption></figure>
+        <figure><img src="fouls/baseline-training.png" alt="Training and validation macro-F1 by epoch; validation peaks at 0.54 while training keeps rising" width="1350" height="660" loading="lazy"><figcaption>Validation macro-F1 peaked at 0.54 as training F1 pulled ahead, the start of overfitting.</figcaption></figure>
+      </div>
+      <p>
+        A model that always answers "foul" would score 92.5% accuracy on this test set, so accuracy alone is
+        misleading. Macro-F1 (<b>0.51</b> on test) shows what's actually hard: telling a clean, hard challenge apart
+        from a foul, from very few clean examples. That's exactly the case temporal models are built for.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>What I learned &amp; next steps</h2>
+      <ul class="points">
+        <li><b>Pick the metric before the model.</b> With 89% positives, accuracy hides failure. Choosing macro-F1 and the confusion matrix up front changed how I trained and selected every model.</li>
+        <li><b>Compute is a design constraint.</b> On a laptop CPU, each epoch over 6,400 videos took 1–3 hours, enough to fully train the baseline but not the LSTM. Finishing "Stripes" and R3D-18 on a GPU is the obvious next step.</li>
+        <li><b>Use all the camera angles together.</b> Each incident has several views, but each clip is currently classified on its own. Pooling predictions across views per incident should help most on borderline calls.</li>
+        <li><b>Attack the imbalance from more sides:</b> oversampling clean challenges, focal loss, and tuning the decision threshold to trade a little foul recall for much better no-foul recall.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="yr"></span> Ahmed Farag · <a href="../index.html">Home</a></div></footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    try { const saved = localStorage.getItem("theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+    document.getElementById("theme").addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

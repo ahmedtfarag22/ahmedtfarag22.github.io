@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmed Farag</title>
+  <meta name="description" content="Ahmed Farag — Engineering Science (Machine Intelligence) student at the University of Toronto. Machine learning, computer vision and software projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#top">Ahmed Farag</a>
+      <div class="links">
+        <a class="opt" href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a class="opt" href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button id="theme" aria-label="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="top">
+    <header class="hero">
+      <div class="eyebrow">Engineering Science · Machine Intelligence · University of Toronto</div>
+      <h1>Hi, I'm Ahmed.<br>I build machine learning systems that solve real problems.</h1>
+      <p class="lead">
+        I'm an Engineering Science student specializing in Machine Intelligence, with experience
+        building ML models, NLP pipelines and computer vision systems, from healthcare to aviation to sports.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn" href="Ahmed_Farag_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed-farag-860281328/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </header>
+
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>
+        I like problems where data meets the real world: matching patients to the community resources they need,
+        predicting congestion on an airport apron, or helping a player with a physical disability record a chess game.
+      </p>
+      <p>
+        I care about building things that are measured, not just assumed to work. I start with a simple baseline,
+        prove each added layer of complexity earns its place, and keep systems modular so they can grow.
+      </p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="when">May – Aug 2026</div>
+        <div>
+          <h3>Machine Learning Engineer Intern</h3>
+          <div class="org">SociaLink Rx · Toronto, ON</div>
+          <ul class="points">
+            <li>Developed and evaluated machine learning models for AI-driven features in a digital social prescribing platform.</li>
+            <li>Applied NLP to patient-to-community resource matching, comparing sentence-transformer embeddings against a TF-IDF baseline.</li>
+            <li>Built data preprocessing pipelines and analyzed healthcare datasets to improve model performance and reliability.</li>
+            <li>Worked with healthcare stakeholders to turn real-world needs into technical requirements and solutions.</li>
+            <li>Researched AI applications in healthcare and documented findings to guide future platform development.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <a class="card" href="projects/yyz.html">
+          <div class="meta">March 2026 · I4 Case Competition</div>
+          <h3>Toronto Pearson Ground Congestion Forecasting</h3>
+          <p>
+            Built a dataset from <span class="stat">13,081 real ADS-B ground reports</span> at YYZ and trained a CNN
+            to predict where taxiing traffic builds up next, as input to congestion-aware taxi routing.
+          </p>
+          <div class="tags"><span class="tag">Deep Learning</span><span class="tag">ADS-B Data</span><span class="tag">Python</span></div>
+          <span class="more">Read the case study →</span>
+        </a>
+
+        <a class="card" href="projects/fouls.html">
+          <div class="meta">Winter 2026 · APS360</div>
+          <h3>Automated Sports Referee</h3>
+          <p>
+            Video models that watch a soccer challenge and call foul or no foul, from a single-frame ResNet baseline
+            to a ResNet-LSTM that reasons over motion, built around a dataset that's 89% fouls.
+          </p>
+          <div class="tags"><span class="tag">Deep Learning</span><span class="tag">Video</span><span class="tag">PyTorch</span></div>
+          <span class="more">Read the case study →</span>
+        </a>
+
+        <a class="card" href="projects/tacti.html">
+          <div class="meta">Winter 2025</div>
+          <span class="badge">Ian &amp; Shirley Rowe Award · Runner-Up</span>
+          <h3>TACTI: Assistive Chess Glove</h3>
+          <p>
+            A wearable glove that lets chess players with physical disabilities record their moves hands-free,
+            using motion tracking and touch/pressure sensing to detect each pickup and placement automatically.
+          </p>
+          <div class="tags"><span class="tag">Hardware</span><span class="tag">Sensors</span><span class="tag">Accessibility</span></div>
+          <span class="more">Read the case study →</span>
+        </a>
+
+        <article class="card">
+          <div class="meta">August 2024</div>
+          <h3>Pharmacy Management Software</h3>
+          <p>
+            A system tracking patient records, prescriptions, physicians and medication inventories, built with
+            software design principles and data structures that model real healthcare workflows.
+          </p>
+          <div class="tags"><span class="tag">Software Design</span><span class="tag">Data Structures</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, Java, C, C++, JavaScript/TypeScript, SQL, SystemVerilog, Assembly</dd></div>
+        <div><dt>ML &amp; Frameworks</dt><dd>PyTorch, TensorFlow, LLMs, FastAPI, Flask, Django, React, Svelte, .NET Core, ROS2</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, GCP, VS Code, Checkmarx, SolidWorks, Onshape, Fusion 360, AutoCAD</dd></div>
+      </dl>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="job">
+        <div class="when">2024 – 2029</div>
+        <div>
+          <h3>University of Toronto</h3>
+          <div class="org">BASc, Engineering Science · Machine Intelligence</div>
+          <div class="courses">
+            <span>Data Structures &amp; Algorithms</span><span>Applied Deep Learning</span>
+            <span>Probability &amp; Statistics</span><span>Linear Algebra</span>
+            <span>Computer Programming</span><span>Vector Calculus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>I'm looking for machine learning and software engineering internships. The fastest way to reach me is email.</p>
+      <div class="cta" style="margin-top:0">
+        <a class="btn primary" href="mailto:ahmedtfarag22@gmail.com">ahmedtfarag22@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed-farag-860281328/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="yr"></span> Ahmed Farag</div></footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    try { const saved = localStorage.getItem("theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+    document.getElementById("theme").addEventListener("click", () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === "dark"
+        : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

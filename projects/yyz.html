@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YYZ Ground Congestion · Ahmed Farag</title>
+  <meta name="description" content="Forecasting aircraft ground congestion at Toronto Pearson (YYZ) from real ADS-B data with a CNN, built for the I4 Case Competition.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="../index.html">Ahmed Farag</a>
+      <div class="links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <button id="theme" aria-label="Toggle dark mode">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <header class="project-head">
+      <div class="eyebrow">I4 Case Competition · March 2026</div>
+      <h1>Forecasting ground congestion at Toronto Pearson</h1>
+      <p class="lead">
+        Using real ADS-B aircraft data to map YYZ's taxiways and train a CNN that predicts where ground traffic
+        will build up next, so congestion can be routed around before it forms.
+      </p>
+      <div class="facts">
+        <span>Python</span><span>TensorFlow / Keras</span><span>NumPy · SciPy</span><span>ADS-B data</span><span>One-day build</span><span>Role: Developer</span>
+      </div>
+      <div class="cta"><a class="btn" href="https://github.com/ahmedtfarag22/toronto-pearson-routing-optimization" target="_blank" rel="noopener">View code on GitHub</a></div>
+    </header>
+
+    <figure>
+      <img src="yyz/ground-traffic.jpg" alt="Density map of aircraft ground positions at Toronto Pearson, tracing out the runways, taxiways and gate areas" width="1680" height="1309">
+      <figcaption>
+        Every ground-level ADS-B position report at YYZ in our dataset. Nothing here is drawn by hand: the
+        runways, taxiways and gate aprons emerge from 13,081 aircraft reports.
+      </figcaption>
+    </figure>
+
+    <section class="prose">
+      <h2>The challenge</h2>
+      <p>
+        Toronto Pearson is Canada's main global gateway, with traffic projected to reach 80 million passengers a year
+        by 2035. The I4 Case Competition's mission brief framed it as "a stochastic system of systems" and asked
+        teams to make it smarter and more efficient, owning the <em>entire</em> data lifecycle: finding real
+        datasets, validating them, modelling, and pitching recommendations to a mock GTAA stakeholder panel, all
+        in one day.
+      </p>
+      <p>
+        I focused on ground operations, where inefficient gate assignments and taxi routing turn into gate holds
+        and long taxi times. The question: <b>can we predict where aircraft will bunch up on the ground before it
+        happens?</b>
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>Building the dataset</h2>
+      <p>
+        Instead of a pre-cleaned spreadsheet, I worked from raw ADS-B (Automatic Dependent Surveillance–Broadcast)
+        traces, the position messages aircraft broadcast continuously.
+      </p>
+      <div class="req">
+        <div><b>5,509</b><span>Raw aircraft trace files scanned</span></div>
+        <div><b>46</b><span>Aircraft that passed through YYZ</span></div>
+        <div><b>13,081</b><span>Ground-level position reports kept</span></div>
+      </div>
+      <ol class="steps">
+        <li><b>Parse robustly.</b> Traces arrive as a mix of gzip and plain JSON, so the loader tries both, and skips files and points with missing coordinates rather than crashing.</li>
+        <li><b>Filter to the airfield.</b> A latitude/longitude bounding box around Pearson, keeping only aircraft reported on the ground or below 1,000 ft, which isolates taxiing traffic from overflights.</li>
+        <li><b>Rasterize over time.</b> Positions are binned into a 64×64 grid of the airport, one heatmap per 30-second window, then Gaussian-blurred so each aircraft becomes a smooth blob a CNN can learn from.</li>
+      </ol>
+      <figure>
+        <img src="yyz/windows.jpg" alt="Four consecutive 64 by 64 heatmaps, 30 seconds apart, showing aircraft density moving along a taxiway" width="1680" height="476" loading="lazy">
+        <figcaption>Four consecutive 30-second windows from the training set: traffic building along a taxiway toward a busy node.</figcaption>
+      </figure>
+
+      <h3>Dealing with too little data</h3>
+      <p>
+        Real data was the bottleneck: in one day we could only pull a few dozen aircraft at YYZ, far too few to train
+        a CNN. I tackled it from two directions:
+      </p>
+      <ul class="points">
+        <li><b>Augmentation:</b> each real position report spawned 50 jittered copies (about ±100&nbsp;m and ±90&nbsp;s), growing the real-data set to <b>1,704 normalized heatmaps</b> while keeping traffic on real taxiway geometry.</li>
+        <li><b>A synthetic sanity check:</b> a separate generator produced 2,000 scenarios of aircraft converging on random congestion zones, to verify the model could learn "where traffic is heading" before trusting it on real data.</li>
+      </ul>
+      <figure>
+        <img src="yyz/synthetic-pair.jpg" alt="Synthetic training pair: scattered aircraft on the left and the same aircraft converging into a congestion zone on the right" width="1120" height="560" loading="lazy">
+        <figcaption>A synthetic training pair: aircraft now (left) and the congestion they converge into one step later (right).</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose">
+      <h2>The model</h2>
+      <p>
+        I framed congestion forecasting as <b>next-frame prediction</b>: given the traffic heatmap now, predict the
+        heatmap 30 seconds later. That turns a messy operations problem into a clean image-to-image regression.
+      </p>
+      <div class="pair">
+        <div class="req" style="grid-template-columns:1fr;margin:0">
+          <div><b style="font-size:20px">Fully convolutional</b><span>Four 3×3 conv layers with same-padding, which keeps spatial resolution so predictions stay pinned to real taxiway locations.</span></div>
+        </div>
+        <div class="req" style="grid-template-columns:1fr;margin:0">
+          <div><b style="font-size:20px">Encoder + dense</b><span>Conv and pooling blocks into a 512-unit bottleneck, decoded back to 64×64, which lets the model reason about the whole airfield at once.</span></div>
+        </div>
+      </div>
+      <p style="margin-top:16px">
+        Both were trained in TensorFlow/Keras with Adam and mean-squared-error loss on an 80/20 train/test split,
+        and judged by comparing current, actual-next and predicted-next heatmaps side by side.
+      </p>
+
+      <h3>From forecast to routing</h3>
+      <p>
+        The forecasts are the input to an optimization layer: predicted congestion becomes the edge weights on a
+        graph of the taxiway network, so the shortest path for a taxiing aircraft avoids areas that are
+        <em>about to</em> become busy, not just areas that are busy now.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>What I'd do differently</h2>
+      <p>Building this in a day meant cutting corners I'd fix with more time:</p>
+      <ul class="points">
+        <li><b>Split by time, not at random.</b> With jittered copies of the same flights, a random split lets near-duplicates leak between train and test. Holding out whole days would give an honest error estimate.</li>
+        <li><b>Beat a baseline.</b> The first benchmark should be "next window = current window". A forecaster only earns its place if it clearly beats that.</li>
+        <li><b>Align windows on absolute time.</b> Each aircraft's trace has its own time reference, so building windows from a shared clock would put simultaneous aircraft in the same frame.</li>
+        <li><b>More real data.</b> Weeks of ADS-B history instead of a few dozen flights would reduce the reliance on augmentation and capture rush-hour patterns.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="yr"></span> Ahmed Farag · <a href="../index.html">Home</a></div></footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    const root = document.documentElement;
+    try { const saved = localStorage.getItem("theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+    document.getElementById("theme").addEventListener("click", () => {
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
