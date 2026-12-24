@@ -3,170 +3,244 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ahmed Farag</title>
-  <meta name="description" content="Ahmed Farag — Engineering Science (Machine Intelligence) student at the University of Toronto. Machine learning, computer vision and software projects.">
+  <title>Ahmed Farag · Machine learning engineering student</title>
+  <meta name="description" content="Ahmed Farag builds machine learning systems end to end. Ask his AI hologram about his projects, studies and experience.">
+  <meta name="theme-color" content="#d9d4cc">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <nav>
-    <div class="wrap">
-      <a class="logo" href="#top">Ahmed Farag</a>
-      <div class="links">
-        <a class="opt" href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a class="opt" href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <button id="theme" aria-label="Toggle dark mode">◐</button>
-      </div>
-    </div>
-  </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <main class="wrap" id="top">
-    <header class="hero">
-      <div class="eyebrow">Engineering Science · Machine Intelligence · University of Toronto</div>
-      <h1>Hi, I'm Ahmed.<br>I build machine learning systems that solve real problems.</h1>
-      <p class="lead">
-        I'm an Engineering Science student specializing in Machine Intelligence, with experience
-        building ML models, NLP pipelines and computer vision systems, from healthcare to aviation to sports.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#projects">See my work</a>
-        <a class="btn" href="Ahmed_Farag_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn" href="https://www.linkedin.com/in/ahmed-farag-860281328/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </header>
+  <header class="masthead" id="masthead">
+    <a class="wordmark" href="#top">Ahmed Farag</a>
+    <nav aria-label="Main">
+      <a href="#yyz">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="Ahmed_Farag_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-    <section class="about" id="about">
-      <h2>About</h2>
-      <p>
-        I'm interested in machine learning, fintech and data science. I like digging into data to find what actually drives
-        an outcome, and turning that into models and products people rely on, especially in finance, where decisions are
-        data-driven, speed and reliability matter, and small improvements add up at scale.
-      </p>
-      <p>
-        I'm looking for machine learning, fintech and data science internships where I can build real products alongside
-        experienced engineers, learn how production systems are designed and maintained, and own features from idea to launch.
-      </p>
-    </section>
+  <main id="main">
+    <section class="studio" id="top" aria-label="Talk to Ahmed's hologram">
+      <div class="stage-col">
+      <div class="monitor">
+        <div class="screen" id="screen">
+          <canvas id="holo" role="img" aria-label="Animated 3D hologram of Ahmed drawn in text characters"></canvas>
+          <p class="loading" id="loading">Warming up the studio…</p>
+        </div>
+        <div class="tally" id="tally" data-state="live">Live</div>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="job">
-        <div class="when">May – Aug 2026</div>
-        <div>
-          <h3>Machine Learning Engineer Intern</h3>
-          <div class="org">SociaLink Rx · Toronto, ON</div>
-          <ul class="points">
-            <li>Developed and evaluated machine learning models for AI-driven features in a digital social prescribing platform.</li>
-            <li>Applied NLP to patient-to-community resource matching, comparing sentence-transformer embeddings against a TF-IDF baseline.</li>
-            <li>Built data preprocessing pipelines and analyzed healthcare datasets to improve model performance and reliability.</li>
-            <li>Worked with healthcare stakeholders to turn real-world needs into technical requirements and solutions.</li>
-            <li>Researched AI applications in healthcare and documented findings to guide future platform development.</li>
-          </ul>
+        <div class="graphics">
+          <div class="strap"><span class="strap-tag">AI</span><span class="strap-name">Ahmed Farag · hologram</span></div>
+          <div class="caption" id="caption">
+            <p class="caption-q" id="captionQ" hidden></p>
+            <p class="caption-a" id="captionA">Ask me about my projects, my studies or my internship at SociaLink Rx.</p>
+          </div>
+          <div class="sr-only" aria-live="polite" id="announce"></div>
+          <form class="prompt" id="form">
+            <button type="button" class="mic" id="mic" aria-label="Ask out loud">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </button>
+            <input id="input" placeholder="Ask a question" aria-label="Your question" maxlength="600" autocomplete="off">
+            <button type="submit" class="ask" id="ask">Ask</button>
+          </form>
         </div>
       </div>
-    </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <a class="card" href="projects/yyz.html">
-          <div class="meta">March 2026 · I4 Case Competition</div>
-          <h3>Toronto Pearson Ground Congestion Forecasting</h3>
-          <p>
-            Built a dataset from <span class="stat">13,081 real ADS-B ground reports</span> at YYZ and trained a CNN
-            to predict where taxiing traffic builds up next, as input to congestion-aware taxi routing.
-          </p>
-          <div class="tags"><span class="tag">Deep Learning</span><span class="tag">ADS-B Data</span><span class="tag">Python</span></div>
-          <span class="more">Read the case study →</span>
-        </a>
+      <div class="cues">
+        <div class="cue-list" id="cues" aria-label="Suggested questions"></div>
+        <div class="switches">
+          <button type="button" class="switch" id="mute" aria-pressed="true">Voice <span id="muteState">on</span></button>
+          <button type="button" class="switch" id="convo" aria-pressed="false">Hands-free <span id="convoState">off</span></button>
+        </div>
+        <p class="disclaimer">It's an AI, so it can make mistakes, and the voice is an AI clone of mine. For anything important, email <a href="mailto:ahmedtfarag22@gmail.com">ahmedtfarag22@gmail.com</a>.</p>
+      </div>
+      </div>
 
-        <a class="card" href="projects/fouls.html">
-          <div class="meta">Winter 2026 · APS360</div>
-          <h3>Automated Sports Referee</h3>
-          <p>
-            Video models that watch a soccer challenge and call foul or no foul, from a single-frame ResNet baseline
-            to a ResNet-LSTM that reasons over motion, built around a dataset that's 89% fouls.
-          </p>
-          <div class="tags"><span class="tag">Deep Learning</span><span class="tag">Video</span><span class="tag">PyTorch</span></div>
-          <span class="more">Read the case study →</span>
-        </a>
+      </div>
 
-        <a class="card" href="projects/tacti.html">
-          <div class="meta">Winter 2025</div>
-          <span class="badge">Ian &amp; Shirley Rowe Award · Runner-Up</span>
-          <h3>TACTI: Assistive Chess Glove</h3>
-          <p>
-            A wearable glove that lets chess players with physical disabilities record their moves hands-free,
-            using motion tracking and touch/pressure sensing to detect each pickup and placement automatically.
-          </p>
-          <div class="tags"><span class="tag">Hardware</span><span class="tag">Sensors</span><span class="tag">Accessibility</span></div>
-          <span class="more">Read the case study →</span>
-        </a>
+      <div class="desk-col">
+      <div class="desk">
+        <h1>I build ML systems end to end.</h1>
+      </div>
+      <div class="desk-more">
+        <p class="lede">I study Engineering Science at the University of Toronto, specializing in machine intelligence. The proof is on the monitor: a language model, speech and a 3D avatar of me, wired together into something you can talk to.</p>
+      </div>
 
-        <article class="card">
-          <div class="meta">August 2024</div>
-          <h3>Pharmacy Management Software</h3>
-          <p>
-            A system tracking patient records, prescriptions, physicians and medication inventories, built with
-            software design principles and data structures that model real healthcare workflows.
-          </p>
-          <div class="tags"><span class="tag">Software Design</span><span class="tag">Data Structures</span></div>
-        </article>
+      <nav class="rundown" aria-label="Today's rundown">
+          <h2 class="rundown-title">Today's rundown</h2>
+          <ol>
+            <li><a href="#top" data-focus-ask>Talk to Ahmed, live</a></li>
+            <li><a href="#how">How the hologram works</a></li>
+            <li><a href="#yyz">Toronto Pearson ground congestion</a></li>
+            <li><a href="#referee">Automated sports referee</a></li>
+            <li><a href="#tacti">TACTI assistive chess glove</a></li>
+            <li><a href="#experience">Internship at SociaLink Rx</a></li>
+            <li><a href="#credits">Skills and courses</a></li>
+            <li><a href="#contact">Contact and resume</a></li>
+          </ol>
+      </nav>
       </div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <dl class="skills">
-        <div><dt>Languages</dt><dd>Python, Java, C, C++, JavaScript/TypeScript, SQL, SystemVerilog, Assembly</dd></div>
-        <div><dt>ML &amp; Frameworks</dt><dd>PyTorch, TensorFlow, LLMs, FastAPI, Flask, Django, React, Svelte, .NET Core, ROS2</dd></div>
-        <div><dt>Tools</dt><dd>Git, GitHub, GCP, VS Code, Checkmarx, SolidWorks, Onshape, Fusion 360, AutoCAD</dd></div>
+    <section class="band control" id="how">
+      <div class="band-inner">
+        <h2>How the hologram works</h2>
+        <p class="band-lede">Five parts, one signal path. Every answer above travelled through all of them.</p>
+        <ol class="chain">
+          <li>
+            <h3>Your question</h3>
+            <p>Typed, or spoken and transcribed by your browser's speech recognition.</p>
+          </li>
+          <li>
+            <h3>The model</h3>
+            <p>A Cloudflare Worker sends it to Claude with a knowledge pack about me. It is rate-limited and only answers this site.</p>
+          </li>
+          <li>
+            <h3>The caption</h3>
+            <p>The reply comes back as text and runs as a caption, so it works with your sound off.</p>
+          </li>
+          <li>
+            <h3>The voice</h3>
+            <p>It's spoken in an AI clone of my own voice, timed letter by letter so the mouth matches.</p>
+          </li>
+          <li>
+            <h3>The face</h3>
+            <p>Each letter becomes a mouth shape on a rigged avatar with 72 blend shapes, drawn as text characters by a custom shader.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="segment feature" id="yyz" aria-labelledby="yyz-title">
+      <figure class="package">
+        <img src="assets/img/yyz-ground-traffic.webp" width="1200" height="935" alt="Heatmap of aircraft ground positions tracing the taxiways at Toronto Pearson" loading="lazy">
+        <figcaption class="package-strap"><span class="strap-code">YYZ</span>Ground traffic from ADS-B reports</figcaption>
+      </figure>
+      <div class="segment-copy">
+        <h2 id="yyz-title">Toronto Pearson ground congestion</h2>
+        <p class="meta">I4 Case Competition · March 2026 · one-day build</p>
+        <p>Predicting where aircraft will bunch up on the ground before it happens. I built the dataset from raw ADS-B position broadcasts, then trained a CNN to predict the airfield's traffic 30 seconds ahead. The forecasts feed a taxi-routing graph, so aircraft avoid areas that are about to get busy.</p>
+        <dl class="stats">
+          <div><dt>Trace files scanned</dt><dd>5,509</dd></div>
+          <div><dt>Ground reports kept</dt><dd>13,081</dd></div>
+          <div><dt>Heatmap per 30 s</dt><dd>64×64</dd></div>
+        </dl>
+        <p class="links"><a href="projects/yyz.html">Read the case study</a> <a href="https://github.com/ahmedtfarag22/toronto-pearson-routing-optimization">View the code</a></p>
+      </div>
+    </section>
+
+    <section class="segment closeup" id="referee" aria-labelledby="referee-title">
+      <div class="closeup-copy">
+        <h2 id="referee-title">Automated sports referee</h2>
+        <p class="meta">APS360 Applied Deep Learning · Winter 2026</p>
+        <p>Video models that watch a soccer challenge and call foul or no foul: a ResNet-18 baseline, then a ResNet-18 plus LSTM that reads 16 frames to follow the motion.</p>
+        <div class="versus">
+          <div><p class="versus-number">84.5%</p><p class="versus-label">my baseline's test accuracy</p></div>
+          <div><p class="versus-number">92.5%</p><p class="versus-label">always guessing “foul”</p></div>
+        </div>
+        <p>89% of the training clips are fouls, so accuracy rewards ignoring clean challenges. The baseline recognized only <strong>6 of 50</strong>. I select models on macro-F1 (0.51) instead, with class-weighted loss.</p>
+        <p class="links"><a href="projects/fouls.html">Read the case study</a> <a href="https://github.com/ahmedtfarag22/automated-sports-referee">View the code</a></p>
+      </div>
+      <figure class="matrix">
+        <figcaption class="package-strap"><span class="strap-code">VAR</span>Baseline on the test set</figcaption>
+        <div class="matrix-grid" role="table" aria-label="Confusion matrix of the baseline on the test set">
+          <div role="row" class="matrix-head">
+            <span role="columnheader"></span>
+            <span role="columnheader">Predicted no foul</span>
+            <span role="columnheader">Predicted foul</span>
+          </div>
+          <div role="row">
+            <span role="rowheader">Actually no foul</span>
+            <span role="cell" class="cell alarm"><b>6</b>12% of row</span>
+            <span role="cell" class="cell"><b>44</b>88% of row</span>
+          </div>
+          <div role="row">
+            <span role="rowheader">Actually a foul</span>
+            <span role="cell" class="cell"><b>60</b>10% of row</span>
+            <span role="cell" class="cell strong"><b>561</b>90% of row</span>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="segment feature reverse" id="tacti" aria-labelledby="tacti-title">
+      <figure class="package">
+        <img src="assets/img/tacti-render.webp" width="1400" height="788" alt="Render of the TACTI glove with its flexible sensor board along the index finger and the wrist capsule" loading="lazy">
+        <figcaption class="package-strap"><span class="strap-code">TACTI</span>Glove and wrist capsule</figcaption>
+      </figure>
+      <div class="segment-copy">
+        <h2 id="tacti-title">TACTI: an assistive chess glove</h2>
+        <p class="meta">ESC102 Praxis II · Winter 2025 · team of four</p>
+        <p>Tournament rules require players to write down every move. TACTI records moves automatically, so players who can't use their dominant hand can compete. A touch sensor detects each pickup and release, and motion sensors on a flexible board track the finger across the board.</p>
+        <dl class="factbox">
+          <div><dt>Award</dt><dd>Runner-up, Ian and Shirley Rowe Innovation and Community Impact Award</dd></div>
+          <div><dt>Battery</dt><dd>About 9 hours in testing, against an 8-hour requirement</dd></div>
+          <div><dt>Tested with</dt><dd>Hart House Chess Club</dd></div>
+        </dl>
+        <p class="links"><a href="projects/tacti.html">Read the case study</a></p>
+      </div>
+    </section>
+
+    <section class="band field" id="experience" aria-labelledby="experience-title">
+      <div class="band-inner field-inner">
+        <div>
+          <h2 id="experience-title">Machine Learning Engineer Intern</h2>
+          <p class="meta">SociaLink Rx · Toronto · May to August 2026</p>
+          <p class="band-lede">A health tech startup connecting patients with community resources through social prescribing.</p>
+        </div>
+        <ul class="report">
+          <li>Applied NLP to patient-to-resource matching, comparing sentence-transformer embeddings against a TF-IDF baseline.</li>
+          <li>Built data preprocessing pipelines and analyzed healthcare datasets to make the models more reliable.</li>
+          <li>Worked with healthcare stakeholders to turn real needs into technical requirements.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="credits" id="credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">Skills and courses</h2>
+      <dl class="roll">
+        <div><dt>Languages</dt><dd>Python, Java, C, C++, CUDA, JavaScript, TypeScript, SQL, Bash</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow and Keras, scikit-learn, NumPy, pandas, OpenCV</dd></div>
+        <div><dt>Models</dt><dd>CNNs, RNNs and LSTMs, NLP, LLMs</dd></div>
+        <div><dt>Building</dt><dd>FastAPI, Flask, Django, React, Svelte, ROS2, Docker, Google Cloud, Linux</dd></div>
+        <div><dt>Courses</dt><dd>Applied Deep Learning, Machine Learning, Matrix Algebra and Optimization, Data Structures and Algorithms, Probability and Statistics</dd></div>
+        <div><dt>Also built</dt><dd>Pharmacy management software tracking patients, prescriptions and inventory (August 2024)</dd></div>
       </dl>
     </section>
 
-    <section id="education">
-      <h2>Education</h2>
-      <div class="job">
-        <div class="when">2024 – 2029</div>
-        <div>
-          <h3>University of Toronto</h3>
-          <div class="org">BASc, Engineering Science · Machine Intelligence</div>
-          <div class="courses">
-            <span>Data Structures &amp; Algorithms</span><span>Applied Deep Learning</span>
-            <span>Probability &amp; Statistics</span><span>Linear Algebra</span>
-            <span>Computer Programming</span><span>Vector Calculus</span>
-          </div>
+    <section class="band signoff" id="contact" aria-labelledby="contact-title">
+      <div class="band-inner">
+        <h2 id="contact-title">Let's talk.</h2>
+        <p class="band-lede">I'm looking for machine learning, data science, fintech and software engineering internships. Email is the fastest way to reach me.</p>
+        <div class="contact-actions">
+          <a class="primary" href="mailto:ahmedtfarag22@gmail.com">Email ahmedtfarag22@gmail.com</a>
+          <button type="button" id="copyEmail">Copy email</button>
+          <a href="Ahmed_Farag_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <a href="https://www.linkedin.com/in/ahmed-farag-860281328/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/ahmedtfarag22" target="_blank" rel="noopener">GitHub</a>
         </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <h2>Contact</h2>
-      <p>I'm looking for machine learning and software engineering internships. The fastest way to reach me is email.</p>
-      <div class="cta" style="margin-top:0">
-        <a class="btn primary" href="mailto:ahmedtfarag22@gmail.com">ahmedtfarag22@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/ahmed-farag-860281328/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap">© <span id="yr"></span> Ahmed Farag</div></footer>
+  <footer class="footer">
+    <p>© 2026 Ahmed Farag</p>
+    <p>The hologram is an AI version of me and can make mistakes.</p>
+  </footer>
 
-  <script>
-    document.getElementById("yr").textContent = new Date().getFullYear();
-    const root = document.documentElement;
-    try { const saved = localStorage.getItem("theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
-    document.getElementById("theme").addEventListener("click", () => {
-      const dark = root.dataset.theme
-        ? root.dataset.theme === "dark"
-        : matchMedia("(prefers-color-scheme: dark)").matches;
-      root.dataset.theme = dark ? "light" : "dark";
-      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    });
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
   </script>
+  <script type="module" src="hologram.js"></script>
 </body>
 </html>
